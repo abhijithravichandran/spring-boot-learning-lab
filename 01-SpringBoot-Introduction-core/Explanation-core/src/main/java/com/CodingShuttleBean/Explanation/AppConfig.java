@@ -9,6 +9,7 @@ public class AppConfig {
 
     @Bean
     @Scope("Prototype")
+
     public PaymentService paymentService(){
         return new PaymentService();
     }
