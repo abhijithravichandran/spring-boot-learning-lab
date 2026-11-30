@@ -11,10 +11,6 @@ public class ExplanationApplication implements CommandLineRunner {
 	@Autowired
 	PaymentService paymentService;
 
-	@Autowired
-	PaymentService paymentService2;
-
-
 
 
 	public static void main(String[] args) {
@@ -26,8 +22,7 @@ public class ExplanationApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		System.out.println(paymentService.hashCode());
-		System.out.println(paymentService2.hashCode());
+
 //		The run method is from CommandLineRunner and it is allowed to use the object
 		paymentService.pay();
 	}
