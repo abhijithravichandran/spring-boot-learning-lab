@@ -1,5 +1,6 @@
 package com.CodingShuttleBean.Explanation;
 
+import com.CodingShuttleBean.Explanation.impl.EmailNotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -17,6 +18,7 @@ public class ExplanationApplication implements CommandLineRunner {
 
 		SpringApplication.run(ExplanationApplication.class, args);
 
+
 //		paymentService.pay(); -> Instead of static - we are using commandLine runner here
 	}
 
@@ -24,6 +26,12 @@ public class ExplanationApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 
 //		The run method is from CommandLineRunner and it is allowed to use the object
-		paymentService.pay();
+//		paymentService.pay();
+
+
+//		Still this is tight coupling
+		NotificationService notificationService = new EmailNotificationService();
+
+		notificationService.send("hello");
 	}
 }

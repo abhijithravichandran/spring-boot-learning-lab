@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Scope;
 public class AppConfig {
 
     @Bean
-    @Scope("Prototype")
+    @Scope("prototype")
     public PaymentService paymentService(){
 
         return new PaymentService();
