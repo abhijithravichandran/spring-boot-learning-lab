@@ -2,10 +2,12 @@ package com.CodingShuttleBean.Explanation.impl;
 
 import com.CodingShuttleBean.Explanation.NotificationService;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 @Component
 @Qualifier("SmsQualif")
+@ConditionalOnProperty(name = "notification.type",  havingValue = "sms")
 public class SmsNotificationService implements NotificationService {
 
     @Override
