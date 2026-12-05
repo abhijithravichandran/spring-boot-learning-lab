@@ -1,8 +1,10 @@
 package com.CodingShuttleBean.Explanation.impl;
 
 import com.CodingShuttleBean.Explanation.NotificationService;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
+@Primary
 @Service
 public class EmailNotificationService implements NotificationService {
 

@@ -9,12 +9,20 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ExplanationApplication implements CommandLineRunner {
 
-	@Autowired
-	PaymentService paymentService;
+//	@Autowired
+//	PaymentService paymentService;
 
-	@Autowired
+//	@Autowired
+//	NotificationService notificationService; - Avoid this field injection it's bad
+
 	NotificationService notificationService;
 
+//	Constructor injection - Always perferred and used in production
+	ExplanationApplication(NotificationService notificationService){
+		this.notificationService = notificationService;
+	}
+
+//	Here ExplanationApplication depends on NotificationService because it uses it's object.
 
 
 	public static void main(String[] args) {
