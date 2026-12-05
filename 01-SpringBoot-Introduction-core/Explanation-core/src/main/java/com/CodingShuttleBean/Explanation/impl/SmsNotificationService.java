@@ -1,9 +1,11 @@
 package com.CodingShuttleBean.Explanation.impl;
 
 import com.CodingShuttleBean.Explanation.NotificationService;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
+@Qualifier("SmsQualif")
 public class SmsNotificationService implements NotificationService {
 
     @Override
