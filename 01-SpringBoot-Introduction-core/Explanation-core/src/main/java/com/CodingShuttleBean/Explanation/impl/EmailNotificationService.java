@@ -8,8 +8,8 @@ import org.springframework.stereotype.Service;
 
 //@Primary
 @Service
-@Qualifier("EmailQualif")
-@ConditionalOnProperty(name = "notification.type", havingValue = "Email")
+//@Qualifier("EmailQualif")
+//@ConditionalOnProperty(name = "notification.type", havingValue = "Email")
 public class EmailNotificationService implements NotificationService {
 
     @Override
