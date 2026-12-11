@@ -28,7 +28,7 @@ public class ExplanationApplication implements CommandLineRunner {
 //	Here ExplanationApplication depends on NotificationService because it uses it's object.
 
 	@Autowired
-	Map<String,NotificationService> notificationServiceMap = new HashMap<>();
+	Map<String,NotificationService> notificationServiceMap;
 
 
 
