@@ -25,7 +25,7 @@ public class EmployeeeDTO {
         this.name = name;
         this.email = email;
         this.age = age;
-        this.localDate = localDate;
+        this.dateOfJoining = localDate;
         this.isActive = isActive;
     }
 
@@ -62,11 +62,11 @@ public class EmployeeeDTO {
     }
 
     public LocalDate getLocalDate() {
-        return localDate;
+        return dateOfJoining;
     }
 
     public void setLocalDate(LocalDate localDate) {
-        this.localDate = localDate;
+        this.dateOfJoining = localDate;
     }
 
     public Boolean getActive() {
