@@ -1,7 +1,9 @@
 package com.SpringWebTutorial.SpringMVCtutorial.service;
 
+import com.SpringWebTutorial.SpringMVCtutorial.dto.EmployeeeDTO;
 import com.SpringWebTutorial.SpringMVCtutorial.entities.EmployeeEntity;
 import com.SpringWebTutorial.SpringMVCtutorial.repositories.EmployeeRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,12 +13,15 @@ public class EmployeeService {
 
     private EmployeeRepository employeeRepository;
 
+    private ModelMapper mapper;
+
     EmployeeService(EmployeeRepository employeeRepository){
         this.employeeRepository = employeeRepository;
     }
 
-    public EmployeeEntity getById(Long id) {
-        return employeeRepository.findById(id).orElse(null);
+    public EmployeeeDTO getById(Long id) {
+        EmployeeEntity employeeEntity = employeeRepository.findById(id).orElse(null);
+        return mapper.map(employeeEntity,EmployeeeDTO.class);
     }
 
     public List<EmployeeEntity> findAllEmployees() {

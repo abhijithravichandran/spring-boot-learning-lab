@@ -5,6 +5,7 @@ import com.SpringWebTutorial.SpringMVCtutorial.dto.EmployeeeDTO;
 import com.SpringWebTutorial.SpringMVCtutorial.entities.EmployeeEntity;
 import com.SpringWebTutorial.SpringMVCtutorial.repositories.EmployeeRepository;
 import com.SpringWebTutorial.SpringMVCtutorial.service.EmployeeService;
+import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -22,7 +23,7 @@ public class EmployeeController {
     }
 
     @RequestMapping("{employeeId}")
-    public EmployeeEntity getById(@PathVariable(name="employeeId")  Long id){
+    public EmployeeeDTO getById(@PathVariable(name="employeeId")  Long id){
         return employeeService.getById(id);
     }
 
