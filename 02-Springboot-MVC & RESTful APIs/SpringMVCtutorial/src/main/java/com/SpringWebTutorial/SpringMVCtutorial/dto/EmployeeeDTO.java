@@ -12,7 +12,7 @@ public class EmployeeeDTO {
 
     private Integer age;
 
-    private LocalDate localDate;
+    private LocalDate dateOfJoining;
 
     private Boolean isActive;
 
