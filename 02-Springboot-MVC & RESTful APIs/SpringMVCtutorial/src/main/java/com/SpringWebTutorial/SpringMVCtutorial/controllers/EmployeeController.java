@@ -28,13 +28,13 @@ public class EmployeeController {
     }
 
     @RequestMapping
-    public List<EmployeeEntity> getAllEmployees(){
+    public List<EmployeeeDTO> getAllEmployees(){
         return employeeService.findAllEmployees();
 
     }
 
     @PostMapping
-    public EmployeeEntity createNewEmployee(@RequestBody EmployeeEntity inputEmployee){
+    public EmployeeeDTO createNewEmployee(@RequestBody EmployeeeDTO inputEmployee){
         return employeeService.createNewEmployee(inputEmployee);
     }
 

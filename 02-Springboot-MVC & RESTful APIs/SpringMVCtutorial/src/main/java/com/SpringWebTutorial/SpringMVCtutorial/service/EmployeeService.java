@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.ui.ModelMap;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class EmployeeService {
@@ -26,11 +27,17 @@ public class EmployeeService {
         return mapper.map(employeeEntity,EmployeeeDTO.class);
     }
 
-    public List<EmployeeEntity> findAllEmployees() {
-        return employeeRepository.findAll();
+    public List<EmployeeeDTO> findAllEmployees() {
+        List<EmployeeEntity> employeeEntities =  employeeRepository.findAll();
+        return employeeEntities.
+                stream().
+                map(employeeEntity -> mapper.map(employeeEntity, EmployeeeDTO.class))
+                .collect(Collectors.toList());
     }
 
-    public EmployeeEntity createNewEmployee(EmployeeEntity inputEmployee) {
-        return employeeRepository.save(inputEmployee);
+    public EmployeeeDTO createNewEmployee(EmployeeeDTO inputEmployee) {
+        EmployeeEntity toSaveEntity = mapper.map(inputEmployee,EmployeeEntity.class);
+        EmployeeEntity saveEmployeeEntity = employeeRepository.save(toSaveEntity);
+        return mapper.map(saveEmployeeEntity,EmployeeeDTO.class);
     }
 }
