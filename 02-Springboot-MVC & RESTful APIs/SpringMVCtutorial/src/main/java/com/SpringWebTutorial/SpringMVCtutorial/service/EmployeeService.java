@@ -3,11 +3,16 @@ package com.SpringWebTutorial.SpringMVCtutorial.service;
 import com.SpringWebTutorial.SpringMVCtutorial.dto.EmployeeeDTO;
 import com.SpringWebTutorial.SpringMVCtutorial.entities.EmployeeEntity;
 import com.SpringWebTutorial.SpringMVCtutorial.repositories.EmployeeRepository;
+import org.apache.el.util.ReflectionUtil;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.ModelMap;
+import org.springframework.util.ReflectionUtils;
 
+import java.lang.reflect.Field;
 import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
 @Service
@@ -39,5 +44,34 @@ public class EmployeeService {
         EmployeeEntity toSaveEntity = mapper.map(inputEmployee,EmployeeEntity.class);
         EmployeeEntity saveEmployeeEntity = employeeRepository.save(toSaveEntity);
         return mapper.map(saveEmployeeEntity,EmployeeeDTO.class);
+    }
+
+    public EmployeeeDTO updateEmployeeById(EmployeeeDTO employeeeDTO, Long employeeId) {
+        EmployeeEntity employeeEntity = mapper.map(employeeeDTO,EmployeeEntity.class);
+        employeeEntity.setId(employeeId);
+        EmployeeEntity savedEntity = employeeRepository.save(employeeEntity);
+        return mapper.map(savedEntity,EmployeeeDTO.class);
+    }
+
+    public boolean isExistedByEmployeeId(Long employeeId){
+        return employeeRepository.existsById(employeeId);
+    }
+
+    public void deleteEmployeeById(Long employeeId) {
+        employeeRepository.deleteById(employeeId);
+    }
+
+    public EmployeeeDTO updatePartialEmployeeById(Long employeeId, Map<String, Object> updates) {
+        if(!isExistedByEmployeeId(employeeId)) return null;
+        EmployeeEntity employeeEntity = employeeRepository.findById(employeeId).get();
+
+
+        updates.forEach((field,value) -> {
+            Field fieldToBeUpddated = ReflectionUtils.findField(EmployeeEntity.class,field);
+            fieldToBeUpddated.setAccessible(true);
+            ReflectionUtils.setField(fieldToBeUpddated,employeeEntity,value);
+        });
+
+        return mapper.map(employeeEntity, EmployeeeDTO.class);
     }
 }

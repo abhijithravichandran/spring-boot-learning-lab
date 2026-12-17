@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/employees")
@@ -36,6 +37,22 @@ public class EmployeeController {
     @PostMapping
     public EmployeeeDTO createNewEmployee(@RequestBody EmployeeeDTO inputEmployee){
         return employeeService.createNewEmployee(inputEmployee);
+    }
+
+//    Update the whole employee data, in other words, replace it.
+    @PutMapping("/{employeeId}")
+    public EmployeeeDTO updateEmployeeById(@RequestBody EmployeeeDTO employeeeDTO, @PathVariable Long employeeId){
+        return employeeService.updateEmployeeById(employeeeDTO, employeeId);
+    }
+
+    @DeleteMapping("/{employeeId}")
+    public  void deleteEmployeeById(@PathVariable Long employeeId){
+        employeeService.deleteEmployeeById(employeeId);
+    }
+
+    @PatchMapping("/{employeeId}")
+    public EmployeeeDTO updatePartialEmployeeById(@PathVariable Long employeeId,@RequestBody Map<String,Object> updates){
+        return employeeService.updatePartialEmployeeById(employeeId,updates);
     }
 
 
