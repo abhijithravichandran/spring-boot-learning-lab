@@ -9,9 +9,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.ui.ModelMap;
 import org.springframework.util.ReflectionUtils;
 
+import javax.swing.text.html.Option;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
@@ -27,9 +29,9 @@ public class EmployeeService {
         this.mapper = mapper;
     }
 
-    public EmployeeeDTO getById(Long id) {
-        EmployeeEntity employeeEntity = employeeRepository.findById(id).orElse(null);
-        return mapper.map(employeeEntity,EmployeeeDTO.class);
+    public Optional<EmployeeeDTO> getById(Long id) {
+        Optional<EmployeeEntity> employeeEntity = employeeRepository.findById(id);
+        return employeeEntity.map(employeeEntity1 -> mapper.map(employeeEntity,EmployeeeDTO.class));
     }
 
     public List<EmployeeeDTO> findAllEmployees() {
@@ -57,8 +59,11 @@ public class EmployeeService {
         return employeeRepository.existsById(employeeId);
     }
 
-    public void deleteEmployeeById(Long employeeId) {
+    public boolean deleteEmployeeById(Long employeeId) {
         employeeRepository.deleteById(employeeId);
+
+        if(isExistedByEmployeeId(employeeId)) return false;
+        return true;
     }
 
     public EmployeeeDTO updatePartialEmployeeById(Long employeeId, Map<String, Object> updates) {
@@ -72,6 +77,6 @@ public class EmployeeService {
             ReflectionUtils.setField(fieldToBeUpddated,employeeEntity,value);
         });
 
-        return mapper.map(employeeEntity, EmployeeeDTO.class);
+        return mapper.map(employeeRepository.save(employeeEntity), EmployeeeDTO.class);
     }
 }
